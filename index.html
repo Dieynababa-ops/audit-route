@@ -5,8 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Audit Route · Learning Academy</title>
-<style>:root{--bg:#f6f7fb;--surface:#fff;--ink:#1d2140;--muted:#5d637a;--line:#e3e6ef;--primary:#5946d2;--primary-ink:#4434b8;--pale:#eeeaff;--accent:#e65798;--good:#11795f;--goodbg:#e8f6f0;--bad:#a3284a;--badbg:#fff0f3;--warn:#7a5a12;--warnbg:#fff8e6;--nav:#171932;--shadow:0 6px 24px rgba(24,28,61,.06);--r:16px}
+<style>:root{--axa:#a3215f;--axabg:#fde7f1;--bg:#f6f7fb;--surface:#fff;--ink:#1d2140;--muted:#5d637a;--line:#e3e6ef;--primary:#5946d2;--primary-ink:#4434b8;--pale:#eeeaff;--accent:#e65798;--good:#11795f;--goodbg:#e8f6f0;--bad:#a3284a;--badbg:#fff0f3;--warn:#7a5a12;--warnbg:#fff8e6;--nav:#171932;--shadow:0 6px 24px rgba(24,28,61,.06);--r:16px}
 [hidden]{display:none!important}
+.tp{display:inline-flex;gap:4px;align-items:center;padding:1px 8px;border-radius:20px;font-weight:700;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tp-axa{background:var(--axabg);color:var(--axa);border-color:transparent}.tp-bridge{background:var(--warnbg);color:var(--warn);border-color:transparent}.tp-check{background:var(--goodbg);color:var(--good);border-color:transparent}.tp-story{background:var(--pale);color:var(--primary-ink);border-color:transparent}
+.item.t-axa{border-left:4px solid var(--axa)}.item.t-bridge{border-left:4px solid var(--warn)}.item.t-check{border-left:4px solid var(--good)}.item.t-story{border-left:4px solid var(--primary)}
+.item[aria-current=step]{border-color:var(--primary);background:var(--pale);box-shadow:0 0 0 2px var(--primary)}
+.nexttag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:var(--primary);color:#fff;font-size:11px;font-weight:800;vertical-align:2px}
+html[data-theme=dark] .nexttag{color:#121427}
+.contbtn{white-space:normal;text-align:left;max-width:100%}
+details.phase>summary{list-style:none;cursor:pointer;display:block}
+details.phase>summary::-webkit-details-marker{display:none}
+details.phase>summary h2{margin:0;display:block}details.phase>summary h2 .pill{margin-left:4px;vertical-align:3px}
+details.phase>summary h2::before{content:'▸';display:inline-block;width:1em;color:var(--primary);transition:transform .15s}
+details.phase[open]>summary h2::before{transform:rotate(90deg)}
+details.phase[open]>summary{margin-bottom:12px}
+.phasebar{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -190,7 +204,7 @@ caption{text-align:left;font-weight:700;font-size:13px;padding:4px 0}
 .sidetools .seg{background:#fff}.sidetools .seg button{color:#1d2140}.sidetools .seg button[aria-pressed=true]{color:#fff}
 
 html[data-theme=soft]{--bg:#e8eaf1;--surface:#f5f5f8;--line:#d7dae6}
-html[data-theme=dark]{--bg:#121427;--surface:#1c1f3b;--ink:#e7e9f6;--muted:#a9aecb;--line:#30345a;--primary:#a99bff;--primary-ink:#c7bdff;--pale:#2a2752;--accent:#ff7fb6;--good:#63d6a9;--goodbg:#15382d;--bad:#ff94b4;--badbg:#3b1a28;--warn:#f1c86e;--warnbg:#3a3014;--nav:#0c0e20;--shadow:none;color-scheme:dark}
+html[data-theme=dark]{--axa:#ff8cc0;--axabg:#3b1a2e;--bg:#121427;--surface:#1c1f3b;--ink:#e7e9f6;--muted:#a9aecb;--line:#30345a;--primary:#a99bff;--primary-ink:#c7bdff;--pale:#2a2752;--accent:#ff7fb6;--good:#63d6a9;--goodbg:#15382d;--bad:#ff94b4;--badbg:#3b1a28;--warn:#f1c86e;--warnbg:#3a3014;--nav:#0c0e20;--shadow:none;color-scheme:dark}
 html[data-theme=dark] :is(.input,.select,.seg,.btn,.item,.qcard,.opt,.chip,.hit,.flow span,.flowd li,.callout.sum,.sidetools .seg){background:var(--surface);color:var(--ink)}
 html[data-theme=dark] .sidetools .seg button{color:var(--ink)}
 html[data-theme=dark] :is(.callout,.lane.fg){background:#25224a}html[data-theme=dark] .lane.co{background:#173229}html[data-theme=dark] .pill.kam{background:#4a1f35}html[data-theme=dark] .hit mark{background:#5a2a45;color:#fff}
@@ -326,7 +340,7 @@ plan:'Today’s study plan',planNext:'Your next step',planCards:'Review flashcar
 recent:'Recent mistakes',noMist:'No mistakes recorded yet.',target:'Target date to finish the path',pace:'{0} steps left · about {1} per week to finish on time',paceDone:'Set a date to get a weekly pace.',pastTarget:'Target date passed: pick a new one.',
 dismiss:'Dismiss',
 pathIntro:'One ordered path in four phases, from the basics to the AXA SA case study. Switch to the audit-phase view to browse lessons by audit stage: Préalables → Risk assessment → Interim → Final → Completion.',
-viewLearn:'Learning phases',viewKpmg:'Audit phases',phase:'Phase',step:'Step',mastery:'mastery',
+viewLearn:'Learning phases',viewKpmg:'Audit phases',phase:'Phase',step:'Step',mastery:'mastery',notTested:'Not tested yet',mastPill:'Mastery {0} · {1}/{2} right',contStep:'Continue: Step {0} · {1} →',pathDone:'Path complete ✓',nextTag:'Next',stepsDone:'{0}/{1} steps',
 t_lesson:'Lesson',t_check:'Phase check',t_axa:'See it at AXA SA',t_bridge:'Reporting bridge',t_story:'Story',
 st_mastered:'Mastered',st_done:'Complete',st_started:'In progress',st_new:'Not started',isNew:'New',
 learningPath:'Learning path',stepOf:'Step {0} of {1} · Phase {2} · {3}',estTime:'≈ {0} min',checksAns:'{0}/{1} checks answered',onPage:'On this page',
@@ -395,7 +409,7 @@ plan:'Programme du jour',planNext:'Votre prochaine étape',planCards:'Réviser l
 recent:'Erreurs récentes',noMist:'Aucune erreur enregistrée.',target:'Date cible pour terminer le parcours',pace:'{0} étapes restantes · environ {1} par semaine pour tenir l’objectif',paceDone:'Choisissez une date pour obtenir un rythme hebdomadaire.',pastTarget:'Date cible dépassée : choisissez-en une nouvelle.',
 dismiss:'Fermer',
 pathIntro:'Un parcours ordonné en quatre phases, des bases au cas AXA SA. Passez à la vue par phases d’audit pour parcourir les leçons par étape de la mission : Préalables → Risk assessment → Interim → Final → Completion.',
-viewLearn:'Phases d’apprentissage',viewKpmg:'Phases d’audit',phase:'Phase',step:'Étape',mastery:'maîtrise',
+viewLearn:'Phases d’apprentissage',viewKpmg:'Phases d’audit',phase:'Phase',step:'Étape',mastery:'maîtrise',notTested:'Pas encore testée',mastPill:'Maîtrise {0} · {1}/{2} justes',contStep:'Continuer : étape {0} · {1} →',pathDone:'Parcours terminé ✓',nextTag:'Suivante',stepsDone:'{0}/{1} étapes',
 t_lesson:'Leçon',t_check:'Contrôle de phase',t_axa:'Chez AXA SA',t_bridge:'Passage entre référentiels',t_story:'Histoire',
 st_mastered:'Maîtrisée',st_done:'Terminée',st_started:'En cours',st_new:'Non commencée',isNew:'Nouveau',
 learningPath:'Parcours',stepOf:'Étape {0} sur {1} · Phase {2} · {3}',estTime:'≈ {0} min',checksAns:'{0}/{1} questions répondues',onPage:'Sur cette page',
@@ -599,13 +613,21 @@ function phaseRow(i){const ss=steps.filter(s=>s.phase===i&&onTrack(s)),d=ss.filt
 
 /* ================= PATH ================= */
 const TYPEK={lesson:'t_lesson',check:'t_check',axa:'t_axa',bridge:'t_bridge',story:'t_story'};
-function stepItem(s){const st=status(s);return`<button class="item" data-go="step/${s.id}"><span class="num ${st==='mastered'?'done':st==='done'?'read':''}" aria-hidden="true">${st==='mastered'?'✓':s.n}</span><span class="body"><strong>${dual(stepTitle(s))}</strong><small>${t('step')} ${s.n} · ${t(TYPEK[s.type])} · ${t('st_'+st)}</small></span></button>`}
-views.path=()=>{const kv=S.labs.pathView==='kpmg',fa=fastOn();
- const el=V('path',`<div class="seg" role="group" aria-label="${t('trackLbl')}" style="margin-bottom:12px"><button data-tr="full" aria-pressed="${!fa}">${t('trackFull',NSTEPS)}</button><button data-tr="fast" aria-pressed="${fa}">${t('trackFast',FAST.size)}</button></div><p class="muted reader">${fa?t('fastIntro',FAST.size):t('pathIntro')}</p><div class="seg" role="group" style="margin-bottom:14px"><button data-pv="learn" aria-pressed="${!kv}">${t('viewLearn')}</button><button data-pv="kpmg" aria-pressed="${kv}">${t('viewKpmg')}</button></div>
- ${kv?['pre','ra','ia','fr','co','all'].map(k=>{const ss=steps.filter(s=>s.type==='lesson'&&LES[s.ref].kp===k&&onTrack(s));return ss.length?`<section class="card phase"><h2>${dual(X.kphase[k])}</h2><div class="list">${ss.map(stepItem).join('')}</div></section>`:''}).join('')
- :D.phases.map((p,i)=>{const m=mastery(phaseIds(i)),ss=steps.filter(s=>s.phase===i&&onTrack(s));return!ss.length?'':`<section class="card phase" aria-labelledby="ph${i}"><h2 id="ph${i}">${t('phase')} ${i+1} · ${dual(p)} <span class="pill">${pct(m.pct)} ${t('mastery')}</span></h2><div class="list">${ss.map(stepItem).join('')}</div></section>`}).join('')}`);
+const TYPEI={lesson:'◇',check:'◎',axa:'▥',bridge:'⇄',story:'▤'};
+function stepItem(s,nx){const st=status(s),cur=nx&&nx.id===s.id;return`<button class="item t-${s.type}" data-go="step/${s.id}"${cur?' aria-current="step"':''}><span class="num ${st==='mastered'?'done':st==='done'?'read':''}" aria-hidden="true">${st==='mastered'?'✓':s.n}</span><span class="body"><strong>${dual(stepTitle(s))}${cur?`<span class="nexttag">${t('nextTag')}</span>`:''}</strong><small>${t('step')} ${s.n} · <span class="tp tp-${s.type}"><span aria-hidden="true">${TYPEI[s.type]}</span>${t(TYPEK[s.type])}</span> · ${t('st_'+st)}</small></span></button>`}
+let pathOpen={},pathSeen=false;
+function mastPill(m){return m.answered?`<span class="pill ${m.pct>=80?'good':m.pct<50?'warn':''}">${t('mastPill',pct(m.pct),m.correct,m.answered)}</span>`:`<span class="pill">${t('notTested')}</span>`}
+function phaseBlock(key,title,ss,nx,extra){const d=ss.filter(complete).length,dflt=nx?ss.some(s=>s.id===nx.id):false,open=key in pathOpen?pathOpen[key]:dflt;
+ return`<details class="card phase" data-ph="${key}"${open?' open':''}><summary><h2>${title}${extra||''}</h2><div class="phasebar"><span>${t('stepsDone',d,ss.length)}</span><div class="bar"><i style="width:${ss.length?d/ss.length*100:0}%"></i></div></div></summary><div class="list">${ss.map(s=>stepItem(s,nx)).join('')}</div></details>`}
+views.path=(a,fresh)=>{const kv=S.labs.pathView==='kpmg',fa=fastOn(),nx=trackSteps().find(s=>!complete(s));
+ const kx=nx&&nx.type==='lesson'?nx:trackSteps().find(s=>s.type==='lesson'&&!complete(s));
+ const el=V('path',`<div style="margin-bottom:14px">${nx?`<button class="btn primary contbtn" data-go="step/${nx.id}">${t('contStep',nx.n,esc(tx(stepTitle(nx))))}</button>`:`<span class="pill good">${t('pathDone')}</span>`}</div><div class="seg" role="group" aria-label="${t('trackLbl')}" style="margin-bottom:12px"><button data-tr="full" aria-pressed="${!fa}">${t('trackFull',NSTEPS)}</button><button data-tr="fast" aria-pressed="${fa}">${t('trackFast',FAST.size)}</button></div><p class="muted reader">${fa?t('fastIntro',FAST.size):t('pathIntro')}</p><div class="seg" role="group" style="margin-bottom:14px"><button data-pv="learn" aria-pressed="${!kv}">${t('viewLearn')}</button><button data-pv="kpmg" aria-pressed="${kv}">${t('viewKpmg')}</button></div>
+ ${kv?['pre','ra','ia','fr','co','all'].map(k=>{const ss=steps.filter(s=>s.type==='lesson'&&LES[s.ref].kp===k&&onTrack(s));return ss.length?phaseBlock('k'+k,dual(X.kphase[k]),ss,kx):''}).join('')
+ :D.phases.map((p,i)=>{const ss=steps.filter(s=>s.phase===i&&onTrack(s));return!ss.length?'':phaseBlock('p'+i,`${t('phase')} ${i+1} · ${dual(p)} `,ss,nx,mastPill(mastery(phaseIds(i))))}).join('')}`);
+ el.querySelectorAll('details.phase').forEach(d=>d.addEventListener('toggle',()=>{pathOpen[d.dataset.ph]=d.open}));
+ if(fresh||!pathSeen)setTimeout(()=>{const c=el.querySelector('[aria-current=step]');if(c)c.scrollIntoView({block:'center'})},0);pathSeen=true;
  el.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b){S.labs.pathView=b.dataset.pv;save();render(false);return}const r=e.target.closest('[data-tr]');if(r){S.track=r.dataset.tr==='fast'?'fast':'full';save();render(false)}});
- return{title:t('n_path'),sub:(fa?t('fastShort')+' · ':'')+(kv?t('viewKpmg'):t('viewLearn'))}};
+ return{title:t('n_path'),sub:fa?t('fastShort'):''}};
 
 /* ================= STEP ================= */
 function lessonTime(l){const w=(tx(l.points).join(' ')+tx(l.field)+tx(l.junior)).split(/\s+/).length;return Math.round(w/180+l.qs.length*0.8+2)}
