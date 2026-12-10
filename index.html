@@ -202,6 +202,39 @@ html[data-theme=dark] .btn.primary{background:var(--primary);border-color:var(--
 @media(max-width:700px){.sheet .sl{grid-template-columns:1fr}}
 .answer{border:2px solid var(--primary);border-radius:16px;padding:16px 18px;margin:10px 0 16px;background:var(--surface)}
 @media print{.view:not(.active){display:none!important}#topTools,.footer,.noprint,#toast{display:none!important}.main{zoom:1!important;padding:0!important}.sheet{font-size:11.5px;border:0;box-shadow:none;padding:0}.sheet .fl{font-size:10.5px}}
+
+.focus{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow:auto;padding:14px 16px 20px}
+.fwrap{max-width:640px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;zoom:var(--zoom,1)}
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fring{position:relative;width:54px;height:54px;flex:none}.fring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800}
+.fdots{display:flex;gap:5px}.fdots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.fdots i.d{background:var(--primary)}.fdots i.c{background:var(--accent)}
+.fmid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.fc{--k:var(--primary);--kb:var(--pale);border:3px solid var(--k);background:var(--kb);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;animation:fIn .3s ease-out}
+.fc .ftag{align-self:flex-start;background:var(--k);color:var(--surface);border-radius:14px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.fc .fbig{font-size:21px;line-height:1.45;font-weight:600;margin:0}
+.fc.k-risk,.fc.k-trap{--k:var(--bad);--kb:var(--badbg)}.fc.k-test,.fc.k-field{--k:var(--good);--kb:var(--goodbg)}.fc.k-ev{--k:var(--warn);--kb:var(--warnbg)}.fc.k-concl{--k:var(--ink);--kb:var(--surface)}.fc.k-q{--k:var(--ink);--kb:var(--surface)}
+.fc .qcard{border:0;padding:0;background:none;box-shadow:none;margin:0}
+.fbot{display:flex;gap:10px}.fbot .btn{min-height:54px;border-radius:27px}.fbot .grow{flex:1}
+@keyframes fIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tacc{margin:10px 0 4px}.tacc summary{cursor:pointer;font-weight:700;color:var(--primary-ink);min-height:36px}
+.tstage{position:relative;padding-top:36px}
+.tchip{position:absolute;top:2px;right:8px;padding:4px 12px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;opacity:0}
+.tacc.play .tchip{animation:tMove 1.2s ease-in-out both}
+@keyframes tMove{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(calc(-100cqw + 120px))}}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;container-type:inline-size}
+.tbox .tname{font-weight:700;font-size:14px;text-align:center;min-height:2.6em;display:flex;align-items:flex-end;justify-content:center}
+.tt{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink);min-height:70px}.tt>div{padding:6px;display:flex;flex-direction:column;gap:5px}.tt>div:first-child{border-right:3px solid var(--ink)}
+.tlab{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.tamt{padding:3px 7px;border-radius:8px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.tamt.dr{background:var(--pale)}.tamt.cr{background:var(--badbg)}
+.tacc.play .tamt.cr{animation:fIn .45s both}.tacc.play .tamt.dr{animation:fIn .45s 1s both}
+.tl{margin:14px 0;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.tlbar{position:relative;height:170px;margin:8px 0}
+.tlband{position:absolute;top:30px;height:96px;transition:background .5s}
+.tlax{position:absolute;left:0;right:0;top:92px;height:4px;border-radius:2px;background:var(--line)}
+.tlye{position:absolute;left:60%;top:22px;width:3px;height:112px;background:var(--ink)}
+.tlpin{position:absolute;top:85px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid var(--surface)}
+.tlmo{position:absolute;left:0;right:0;top:138px;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:12px;color:var(--muted)}
+.tlkey{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}.tlkey i{width:12px;height:12px;border-radius:50%;flex:none}
 </style>
 </head>
 <body>
@@ -234,7 +267,7 @@ html[data-theme=dark] .btn.primary{background:var(--primary);border-color:var(--
 <script>const UI={
 en:{brand:'Audit Route',skip:'Skip to content',search:'Search everything…',searchLbl:'Search everything',lang:'Language',more:'More',home:'Home',
 g_over:'Overview',g_learn:'Learn',g_prac:'Practice',g_apply:'Apply',g_ref:'Reference',g_data:'Your data',
-n_home:'Dashboard',n_path:'My learning path',n_axa:'AXA SA line by line',n_bridge:'French GAAP → IFRS',n_story:'Holding story',n_quiz:'Quiz bank',n_cards:'Flashcards',n_labs:'Labs',n_practice:'Junior audit practice',n_closing:'Closing kit',n_glossary:'Glossary EN/FR',n_sheets:'Phase summaries',display:'Aa Display',dTheme:'Background',dLight:'Light',dSoft:'Soft',dDark:'Dark',dSize:'Text size',printSheet:'Print or save as PDF',sheetH:'One-page summary',sheetAxa:'At AXA SA: how each line is tested',sheetFoot:'Audit Route · educational summary. Check the full lesson before relying on it.',printFail:'Printing is not available here. Open the app in your browser to print.',sheetsTitle:'Phase summaries',sheetsSub:'One page per phase: key ideas, risks, assertions and tests',bestA:'Best match',howTestA:'How to test it',defA:'Definition',xferH:'Move your progress to another device',xferTxt:'Copy your transfer code, send it to yourself (email or message), then paste it in the app on your other device. It contains only your progress.',xferCopy:'Copy my transfer code',xferCopied:'Transfer code copied.',xferSel:'Code ready: select it and copy it.',xferPaste:'Paste a transfer code from another device',xferLoad:'Load this code',xferBad:'That transfer code is not valid.',n_progress:'Progress & data',n_about:'About & coverage',n_search:'Search',
+n_home:'Dashboard',n_path:'My learning path',n_axa:'AXA SA line by line',n_bridge:'French GAAP → IFRS',n_story:'Holding story',n_quiz:'Quiz bank',n_cards:'Flashcards',n_labs:'Labs',n_practice:'Junior audit practice',n_closing:'Closing kit',n_glossary:'Glossary EN/FR',focusBtn:'◉ Focus mode',focusClose:'Leave focus mode',fNext:'Next',fPrev:'Previous screen',fSkip:'Skip',fDone:'Mark complete · next step',fBreak:'10 minutes done. Take a short break.',fTimer:'{0} left of 10 minutes',fScreens:'Screen {0} of {1}',k_field:'On the job',k_point:'Key point {0}/{1}',k_risk:'Risk',k_assert:'Assertion',k_test:'What you test',k_ev:'Evidence',k_concl:'Conclusion',k_trap:'Classic trap',k_q:'Your turn',k_rem:'Remember',tSee:'See it as T-accounts',tPlay:'▶ Play the entry',tlTitle:'Cut-off on a timeline',tlQ:'Which year does the income belong to?',tlYE:'31 Dec · year-end',tlC1:'Case 1',tlC2:'Case 2',tlInc:'Income {0}',tlOk:'Correct.',tlNo:'Not quite.',tlVote:'vote: the right to be paid is born',tlCash:'cash arrives at the bank',n_sheets:'Phase summaries',display:'Aa Display',dTheme:'Background',dLight:'Light',dSoft:'Soft',dDark:'Dark',dSize:'Text size',printSheet:'Print or save as PDF',sheetH:'One-page summary',sheetAxa:'At AXA SA: how each line is tested',sheetFoot:'Audit Route · educational summary. Check the full lesson before relying on it.',printFail:'Printing is not available here. Open the app in your browser to print.',sheetsTitle:'Phase summaries',sheetsSub:'One page per phase: key ideas, risks, assertions and tests',bestA:'Best match',howTestA:'How to test it',defA:'Definition',xferH:'Move your progress to another device',xferTxt:'Copy your transfer code, send it to yourself (email or message), then paste it in the app on your other device. It contains only your progress.',xferCopy:'Copy my transfer code',xferCopied:'Transfer code copied.',xferSel:'Code ready: select it and copy it.',xferPaste:'Paste a transfer code from another device',xferLoad:'Load this code',xferBad:'That transfer code is not valid.',n_progress:'Progress & data',n_about:'About & coverage',n_search:'Search',
 sidePath:'Path: {0}/{1} steps',sideNote:'Educational use only. Progress stays in this browser.',
 footer:'Audit Route · educational study tool built from your Audit Route course content. Not approved by any firm; your firm’s methodology and current standards always prevail. Do not enter client or confidential data.',
 academy:'Your audit learning academy',welcome:'Welcome back, Dieynaba',welcomeSub:'One ordered path: the basics first, the AXA SA mission last.',
@@ -303,7 +336,7 @@ searchTitle:'Search',resultsFor:'Results for “{0}”',searchPh:'Search lessons
 },
 fr:{brand:'Audit Route',skip:'Aller au contenu',search:'Rechercher partout…',searchLbl:'Rechercher partout',lang:'Langue',more:'Plus',home:'Accueil',
 g_over:'Vue d’ensemble',g_learn:'Apprendre',g_prac:'S’entraîner',g_apply:'Appliquer',g_ref:'Référence',g_data:'Vos données',
-n_home:'Tableau de bord',n_path:'Mon parcours',n_axa:'AXA SA ligne par ligne',n_bridge:'Normes françaises → IFRS',n_story:'Histoire d’une holding',n_quiz:'Banque de questions',n_cards:'Cartes mémoire',n_labs:'Ateliers',n_practice:'Mises en situation',n_closing:'Kit de clôture',n_glossary:'Glossaire EN/FR',n_sheets:'Fiches de synthèse',display:'Aa Affichage',dTheme:'Fond',dLight:'Clair',dSoft:'Doux',dDark:'Sombre',dSize:'Taille du texte',printSheet:'Imprimer ou enregistrer en PDF',sheetH:'Synthèse en une page',sheetAxa:'Chez AXA SA : comment chaque poste est testé',sheetFoot:'Audit Route · synthèse pédagogique. Vérifiez la leçon complète avant de vous y fier.',printFail:'Impression indisponible ici. Ouvrez l’application dans votre navigateur pour imprimer.',sheetsTitle:'Fiches de synthèse',sheetsSub:'Une page par phase : idées clés, risques, assertions et tests',bestA:'Meilleure réponse',howTestA:'Comment le tester',defA:'Définition',xferH:'Transférer votre progression vers un autre appareil',xferTxt:'Copiez votre code de transfert, envoyez-le-vous (e-mail ou message), puis collez-le dans l’application sur l’autre appareil. Il ne contient que votre progression.',xferCopy:'Copier mon code de transfert',xferCopied:'Code de transfert copié.',xferSel:'Code prêt : sélectionnez-le et copiez-le.',xferPaste:'Coller un code de transfert venant d’un autre appareil',xferLoad:'Charger ce code',xferBad:'Ce code de transfert n’est pas valide.',n_progress:'Progression et données',n_about:'À propos et couverture',n_search:'Recherche',
+n_home:'Tableau de bord',n_path:'Mon parcours',n_axa:'AXA SA ligne par ligne',n_bridge:'Normes françaises → IFRS',n_story:'Histoire d’une holding',n_quiz:'Banque de questions',n_cards:'Cartes mémoire',n_labs:'Ateliers',n_practice:'Mises en situation',n_closing:'Kit de clôture',n_glossary:'Glossaire EN/FR',focusBtn:'◉ Mode concentration',focusClose:'Quitter le mode concentration',fNext:'Suivant',fPrev:'Écran précédent',fSkip:'Passer',fDone:'Terminer · étape suivante',fBreak:'10 minutes écoulées. Faites une courte pause.',fTimer:'{0} restantes sur 10 minutes',fScreens:'Écran {0} sur {1}',k_field:'Sur le terrain',k_point:'Point clé {0}/{1}',k_risk:'Risque',k_assert:'Assertion',k_test:'Ce que vous testez',k_ev:'Éléments probants',k_concl:'Conclusion',k_trap:'Piège classique',k_q:'À vous',k_rem:'À retenir',tSee:'Voir en comptes en T',tPlay:'▶ Jouer l’écriture',tlTitle:'Le cut-off sur une frise',tlQ:'À quel exercice le produit appartient-il ?',tlYE:'31 déc. · clôture',tlC1:'Cas 1',tlC2:'Cas 2',tlInc:'Produit {0}',tlOk:'Exact.',tlNo:'Pas tout à fait.',tlVote:'vote : le droit d’être payé naît',tlCash:'l’argent arrive en banque',n_sheets:'Fiches de synthèse',display:'Aa Affichage',dTheme:'Fond',dLight:'Clair',dSoft:'Doux',dDark:'Sombre',dSize:'Taille du texte',printSheet:'Imprimer ou enregistrer en PDF',sheetH:'Synthèse en une page',sheetAxa:'Chez AXA SA : comment chaque poste est testé',sheetFoot:'Audit Route · synthèse pédagogique. Vérifiez la leçon complète avant de vous y fier.',printFail:'Impression indisponible ici. Ouvrez l’application dans votre navigateur pour imprimer.',sheetsTitle:'Fiches de synthèse',sheetsSub:'Une page par phase : idées clés, risques, assertions et tests',bestA:'Meilleure réponse',howTestA:'Comment le tester',defA:'Définition',xferH:'Transférer votre progression vers un autre appareil',xferTxt:'Copiez votre code de transfert, envoyez-le-vous (e-mail ou message), puis collez-le dans l’application sur l’autre appareil. Il ne contient que votre progression.',xferCopy:'Copier mon code de transfert',xferCopied:'Code de transfert copié.',xferSel:'Code prêt : sélectionnez-le et copiez-le.',xferPaste:'Coller un code de transfert venant d’un autre appareil',xferLoad:'Charger ce code',xferBad:'Ce code de transfert n’est pas valide.',n_progress:'Progression et données',n_about:'À propos et couverture',n_search:'Recherche',
 sidePath:'Parcours : {0}/{1} étapes',sideNote:'Usage pédagogique uniquement. La progression reste dans ce navigateur.',
 footer:'Audit Route · outil d’étude construit à partir de votre contenu Audit Route. Non approuvé par un cabinet ; la méthodologie du cabinet et les normes en vigueur prévalent toujours. Ne saisissez aucune donnée client ou confidentielle.',
 academy:'Votre académie d’audit',welcome:'Bon retour, Dieynaba',welcomeSub:'Un parcours ordonné : les bases d’abord, la mission AXA SA en dernier.',
@@ -527,10 +560,10 @@ views.step=a=>{const s=stepById[a]||steps[(+a||1)-1]||steps[0],prev=steps[s.n-2]
  if(s.type==='lesson'){const l=LES[s.ref],used=new Set(),ids=l.qs,m=mastery(ids);
   const secs=[['obj','s_obj'],['points','s_points'],['example','s_example'],['role','s_role'],['mist','s_mist'],['field','s_field'],...(l.axa.length?[['axa','s_axa']]:[]),['checks','s_checks'],['sum','s_sum']];
   body=`<div class="lessonwrap"><nav class="toc card" aria-label="${t('onPage')}"><div class="small muted" style="font-weight:800">${t('onPage')}</div><ol>${secs.map(([id,k])=>`<li><a href="#${id}" data-anchor="${id}">${t(k)}</a></li>`).join('')}</ol></nav>
-  <article class="card reader"><div class="row"><span class="pill">${t('phase')} ${s.phase+1} · ${t('step')} ${s.n}</span><span class="pill">${t('kpPhase')}${C()}${dual(X.kphase[l.kp])}</span><span class="pill">${t('estTime',lessonTime(l))}</span>${l.new?`<span class="pill kam">${t('isNew')}</span>`:''}<span class="pill ${m.answered===ids.length&&m.correct===ids.length?'good':''}">${t('checksAns',m.answered,ids.length)}</span></div>
+  <article class="card reader"><div class="row"><span class="pill">${t('phase')} ${s.phase+1} · ${t('step')} ${s.n}</span><span class="pill">${t('kpPhase')}${C()}${dual(X.kphase[l.kp])}</span><span class="pill">${t('estTime',lessonTime(l))}</span>${l.new?`<span class="pill kam">${t('isNew')}</span>`:''}<span class="pill ${m.answered===ids.length&&m.correct===ids.length?'good':''}">${t('checksAns',m.answered,ids.length)}</span><button class="btn primary small" id="focusBtn" style="margin-left:auto">${t('focusBtn')}</button></div>
   <h2 id="obj" tabindex="-1">${t('s_obj')}</h2><ul>${dualList(l.obj)}</ul><p class="small muted">${t('objTags')}${C()}${l.tags.map(k=>`<span class="pill">${dual(X.objtag[k])}</span>`).join(' ')}</p>
   <h2 id="points" tabindex="-1">${t('s_points')}</h2><ul>${dualList(l.points,x=>link(x,used))}</ul>
-  <h2 id="example" tabindex="-1">${t('s_example')}</h2>${flowHTML(l.flow)}
+  <h2 id="example" tabindex="-1">${t('s_example')}</h2>${flowHTML(l.flow)}${s.ref==='s26'?tlHTML():''}
   <h2 id="role" tabindex="-1">${t('s_role')}</h2><div class="callout">${dl(l.junior,used)}</div>
   
   <h2 id="mist" tabindex="-1">${t('s_mist')}</h2><ul class="mist">${dualList(l.mistakes)}</ul>
@@ -546,6 +579,7 @@ views.step=a=>{const s=stepById[a]||steps[(+a||1)-1]||steps[0],prev=steps[s.n-2]
  const el=V('step',body);bindQ(el);
  el.addEventListener('click',e=>{const a=e.target.closest('[data-anchor]');if(a){e.preventDefault();const h=$('#'+a.dataset.anchor,el);h.scrollIntoView({block:'start'});h.focus({preventScroll:true})}});
  $('#markNext',el).onclick=()=>{S.read[s.id]=true;save();toast(t('marked',s.n));next?go('step/'+next.id):go('path')};
+ if($('#focusBtn',el))$('#focusBtn',el).onclick=()=>openFocus(s);
  return{title:dual(stepTitle(s)),sub:t('stepOf',s.n,NSTEPS,s.phase+1,tx(D.phases[s.phase])),eyebrow:t('learningPath')}};
 
 /* ================= AXA ================= */
@@ -574,7 +608,8 @@ views.axa=a=>{let tab=+(S.labs.axaTab||0),sel=a!==''&&!isNaN(+a)&&D.accounts[+a]
  return{title:t('axaTitle'),sub:t('axaSub')}};
 
 /* ================= BRIDGE ================= */
-function jeTable(lines,cap){const dr=lines.reduce((s,l)=>s+l.dr,0),cr=lines.reduce((s,l)=>s+l.cr,0);return`<div class="tablewrap"><table class="je"><caption>${cap}</caption><thead><tr><th>${t('acct')}</th><th class="n">${t('dr')}</th><th class="n">${t('cr')}</th></tr></thead><tbody>${lines.map(l=>`<tr><td>${dual(l.acct)}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td></tr>`).join('')}</tbody><tfoot><tr><td><strong>${t('total')}</strong> <span class="pill ${dr===cr?'good':'bad'}">${dr===cr?t('balanced'):t('unbalanced')}</span></td><td class="n"><strong>${fmt(dr)}</strong></td><td class="n"><strong>${fmt(cr)}</strong></td></tr></tfoot></table></div>`}
+function jeTable(lines,cap){return jeTable0(lines,cap)+tAccHTML(lines)}
+function jeTable0(lines,cap){const dr=lines.reduce((s,l)=>s+l.dr,0),cr=lines.reduce((s,l)=>s+l.cr,0);return`<div class="tablewrap"><table class="je"><caption>${cap}</caption><thead><tr><th>${t('acct')}</th><th class="n">${t('dr')}</th><th class="n">${t('cr')}</th></tr></thead><tbody>${lines.map(l=>`<tr><td>${dual(l.acct)}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td></tr>`).join('')}</tbody><tfoot><tr><td><strong>${t('total')}</strong> <span class="pill ${dr===cr?'good':'bad'}">${dr===cr?t('balanced'):t('unbalanced')}</span></td><td class="n"><strong>${fmt(dr)}</strong></td><td class="n"><strong>${fmt(cr)}</strong></td></tr></tfoot></table></div>`}
 views.bridge=()=>{const qf=S.labs.bridgeQuiz!==false,bs=steps.find(s=>s.type==='bridge');
  const el=V('bridge',`<div class="card"><p class="reader">${dual(D.meta.bridgeIntro)}</p><label class="row small"><input type="checkbox" id="bq" ${qf?'checked':''}> ${t('quizFirst')}</label></div>
  ${D.bridge.map((b,i)=>{const show=!qf||latest(b.qid),used=new Set();return`<section class="card" style="margin-top:14px" aria-labelledby="br${i}"><h2 id="br${i}">${dual(b.name)}</h2>${qHTML(b.qid)}
@@ -593,7 +628,7 @@ views.story=a=>{const k=Math.min(Math.max(+a||1,1),D.story.length),s=D.story[k-1
  const el=V('story',`<div class="card"><p class="reader small muted">${dual(D.meta.storyIntro)}</p><nav aria-label="${t('scenes')}" class="chips">${D.story.map(x=>`<button class="chip" data-go="story/${x.n}" aria-pressed="${x.n===k}">${x.n}. ${esc(tx(x.when))}${latest(x.qid)?.ok?' ✓':''}</button>`).join('')}</nav></div>
  <div class="grid split" style="margin-top:14px"><article class="card reader" style="max-width:none"><span class="pill">${esc(tx(s.when))}</span><h2 style="margin-top:10px">${k}. ${dual(s.title)}</h2>
  <div class="callout"><strong>${t('event')}</strong> ${dl(s.event,used)}</div><h3>${t('predict')}</h3>${qHTML(s.qid,{label:t('q_predict')})}
- <div id="reveal" ${l?'':'hidden'}>${s.je.length?`<h3>${t('theEntry')}</h3>${jeTable(s.je,'')}`:''}
+ <div id="reveal" ${l?'':'hidden'}>${s.je.length?`<h3>${t('theEntry')}</h3>${jeTable(s.je,'')}`:''}${k===2?tlHTML():''}
  ${s.why?`<p><strong>${t('why')}</strong> ${dl(s.why,used)}</p>`:''}${s.does?`<div class="callout field"><strong>${t('auditorDoes')}</strong> ${dl(s.does,used)}</div>`:''}
  ${s.risk?`<p><strong>${t('risk')}</strong> ${dual(s.risk)}</p>`:''}${s.assertions?`<p><strong>${t('assertions')}</strong> ${tx(s.assertions).split(', ').map(x=>`<span class="pill">${esc(x)}</span>`).join(' ')}</p>`:''}
  ${k===D.story.length?`<h3>${t('fileMap')}</h3><ul>${D.story.slice(0,-1).map(x=>`<li><strong>${esc(tx(x.title))}</strong> — ${esc(tx(x.assertions)||'')}${C()}${esc(tx(x.risk)||'')}</li>`).join('')}</ul>`:''}</div>
@@ -809,6 +844,60 @@ views.sheets=a=>{const PHN=D.phases||(D.meta&&D.meta.phases)||[];const N=PHN.len
  return{title:t('sheetsTitle'),sub:t('sheetsSub')}};
 async function packCode(){const json=JSON.stringify({app:'Audit Route',state:S});const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();let b='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return'AR1.'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function unpackCode(c){c=c.replace(/\s+/g,'');if(!/^AR1\./.test(c))throw new Error('bad');c=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';const bin=atob(c);if(bin.length>2e6)throw new Error('big');const u=Uint8Array.from(bin,ch=>ch.charCodeAt(0));return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+
+
+/* ================= VISUAL LEARNING: FOCUS MODE, T-ACCOUNTS, TIMELINE ================= */
+let FOC=null;
+function focusCards(s){const l=LES[s.ref],L=lg(),c=[],fl=l.flow[L]||l.flow.en;
+ c.push({k:'field',tag:t('k_field'),html:dual(l.field)});
+ l.points.en.forEach((_,i)=>c.push({k:'idea',tag:t('k_point',i+1,l.points.en.length),html:dual({en:l.points.en[i],fr:l.points.fr[i]})}));
+ [['risk','k_risk'],['idea','k_assert'],['test','k_test'],['ev','k_ev'],['concl','k_concl']].forEach(([k,lab],i)=>c.push({k,tag:t(lab),html:dual({en:l.flow.en[i],fr:l.flow.fr[i]})}));
+ if(l.mistakes.en.length)c.push({k:'trap',tag:t('k_trap'),html:dual({en:l.mistakes.en[0],fr:l.mistakes.fr[0]})});
+ l.qs.forEach(id=>c.push({k:'q',tag:t('k_q'),q:id}));
+ c.push({k:'idea',tag:t('k_rem'),html:dual(l.summary),last:true});return c}
+function openFocus(s){FOC={s,i:0,cards:focusCards(s),left:600,timer:null,prevFocus:document.activeElement};
+ const d=document.createElement('div');d.className='focus';d.id='focus';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t('focusBtn'));document.body.appendChild(d);
+ document.body.style.overflow='hidden';drawFocus();FOC.timer=setInterval(()=>{if(!FOC)return;FOC.left=Math.max(0,FOC.left-1);ringFocus();if(FOC.left===0){clearInterval(FOC.timer);toast(t('fBreak'))}},1000);
+ d.addEventListener('click',focusClick);bindQ(d);setTimeout(()=>{const b=$('#fNextB');b&&b.focus()},50)}
+function closeFocus(){if(!FOC)return;clearInterval(FOC.timer);const pf=FOC.prevFocus;FOC=null;const d=$('#focus');d&&d.remove();document.body.style.overflow='';render(false);pf&&pf.focus&&pf.focus()}
+function ringFocus(){const r=$('#fRing');if(!r)return;const f=FOC.left/600,mm=Math.floor(FOC.left/60),ss=String(FOC.left%60).padStart(2,'0');$('circle.fp',r).setAttribute('stroke-dashoffset',String(138.2*(1-f)));$('span',r).textContent=mm+':'+ss;r.setAttribute('aria-label',t('fTimer',mm+':'+ss))}
+function drawFocus(){const d=$('#focus');if(!d||!FOC)return;const c=FOC.cards[FOC.i],n=FOC.cards.length,i=FOC.i;
+ const body=c.q?qHTML(c.q,{label:' ',hideLast:true}):`<p class="fbig">${c.html}</p>`;
+ const nextLab=c.last?t('fDone'):(c.q&&!latestThisOpen(c.q)?t('fSkip'):t('fNext'));
+ d.innerHTML=`<div class="fwrap"><div class="ftop"><button class="btn" data-fx="close" aria-label="${t('focusClose')}">✕</button><strong class="small" style="text-align:center">${dual(LES[FOC.s.ref].title)}</strong><div class="fring" id="fRing" role="img"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="fp" cx="27" cy="27" r="22" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="0" transform="rotate(-90 27 27)"/></svg><span></span></div></div>
+ <div class="fdots" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i+1}" aria-label="${t('fScreens',i+1,n)}">${FOC.cards.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join('')}</div>
+ <div class="fmid"><div class="fc k-${c.k}" aria-live="polite"><span class="ftag">${esc(c.tag)}</span>${body}</div></div>
+ <div class="fbot"><button class="btn" data-fx="prev" aria-label="${t('fPrev')}" ${i?'':'disabled'}>←</button><button class="btn primary grow" id="fNextB" data-fx="${c.last?'done':'next'}">${nextLab}</button></div></div>`;
+ ringFocus()}
+const FOCANS=new Set();function latestThisOpen(id){return FOCANS.has(id)}
+function focusClick(e){const o=e.target.closest('.opt');if(o){const id=o.closest('.qcard').dataset.qid;FOCANS.add(id);setTimeout(()=>{const b=$('#fNextB');if(b)b.textContent=t('fNext')},0);return}
+ const b=e.target.closest('[data-fx]');if(!b)return;const a=b.dataset.fx;
+ if(a==='close')closeFocus();else if(a==='prev'&&FOC.i>0){FOC.i--;drawFocus()}else if(a==='next'){FOC.i=Math.min(FOC.cards.length-1,FOC.i+1);drawFocus()}
+ else if(a==='done'){const s=FOC.s,next=steps[s.n];S.read[s.id]=true;save();toast(t('marked',s.n));closeFocus();next?go('step/'+next.id):go('path')}}
+document.addEventListener('keydown',e=>{if(!FOC)return;if(e.key==='Escape'){e.preventDefault();closeFocus()}else if(e.key==='ArrowRight'&&!e.target.closest('input,textarea')){FOC.i=Math.min(FOC.cards.length-1,FOC.i+1);drawFocus()}else if(e.key==='ArrowLeft'&&!e.target.closest('input,textarea')){FOC.i=Math.max(0,FOC.i-1);drawFocus()}});
+function tAccHTML(lines){if(!lines||!lines.length)return'';const acc=[];lines.forEach(l=>{const k=tx(l.acct);let a=acc.find(x=>x.k===k);if(!a){a={k,acct:l.acct,dr:[],cr:[]};acc.push(a)}if(l.dr)a.dr.push(l.dr);if(l.cr)a.cr.push(l.cr)});
+ const tot=lines.reduce((n,l)=>n+l.dr,0);
+ return`<details class="tacc"><summary>${t('tSee')}</summary><button class="btn small" data-tplay>${t('tPlay')}</button><div class="tstage"><span class="tchip" aria-hidden="true">${fmt(tot)}</span><div class="tgrid">${acc.map(a=>`<div class="tbox"><div class="tname">${dual(a.acct)}</div><div class="tt"><div><span class="tlab">${t('dr')}</span>${a.dr.map(v=>`<span class="tamt dr">${fmt(v)}</span>`).join('')}</div><div><span class="tlab">${t('cr')}</span>${a.cr.map(v=>`<span class="tamt cr">${fmt(v)}</span>`).join('')}</div></div></div>`).join('')}</div></div></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tplay]');if(!b)return;const w=b.closest('.tacc');w.classList.remove('play');void w.offsetWidth;w.classList.add('play')});
+const TLC=[{ans:2025,ev:{en:'Vie Démo’s shareholders vote a €300 m dividend on 20 December 2025. The cash arrives on 15 January 2026. (Fictional company.)',fr:'Les actionnaires de Vie Démo votent un dividende de 300 M€ le 20 décembre 2025. L’argent arrive le 15 janvier 2026. (Société fictive.)'},
+  pins:[[52.9,'var(--primary)',{en:'20 Dec 2025',fr:'20 déc. 2025'},'tlVote'],[69.7,'var(--good)',{en:'15 Jan 2026',fr:'15 janv. 2026'},'tlCash']],
+  why:{en:'The vote is before year-end, so it is 2025 income, with a €300 m receivable at 31 December. January’s cash only settles it.',fr:'Le vote a lieu avant la clôture : produit 2025, avec une créance de 300 M€ au 31 décembre. L’encaissement de janvier la solde seulement.'}},
+ {ans:2026,ev:{en:'The vote on 2025 profits only happens on 10 January 2026. The cash arrives on 20 February 2026. (Fictional company.)',fr:'Le vote sur les bénéfices 2025 n’a lieu que le 10 janvier 2026. L’argent arrive le 20 février 2026. (Société fictive.)'},
+  pins:[[66.5,'var(--primary)',{en:'10 Jan 2026',fr:'10 janv. 2026'},'tlVote'],[92.9,'var(--good)',{en:'20 Feb 2026',fr:'20 févr. 2026'},'tlCash']],
+  why:{en:'Even though it pays out 2025 profits, the right only exists from the vote in 2026. Nothing to book at 31 December 2025.',fr:'Même s’il distribue des bénéfices 2025, le droit n’existe qu’à partir du vote en 2026. Rien à comptabiliser au 31 décembre 2025.'}}];
+function tlInner(k,pk){const c=TLC[k],ok=pk===c.ans,sh=y=>pk!=null&&c.ans===y?'var(--pale)':'transparent',L=lg()==='fr'?['oct.','nov.','déc.','janv.','févr.']:['Oct','Nov','Dec','Jan','Feb'];
+ return`<div class="seg" role="group" aria-label="${t('tlTitle')}">${[0,1].map(i=>`<button data-tlk="${i}" aria-pressed="${i===k}">${t(i?'tlC2':'tlC1')}</button>`).join('')}</div>
+ <p>${dual(c.ev)}</p><div class="tlbar" role="img" aria-label="${esc(tx(c.pins[0][2]))}: ${esc(t('tlVote'))}; ${esc(tx(c.pins[1][2]))}: ${esc(t('tlCash'))}">
+ <div class="tlband" style="left:0;width:60%;background:${sh(2025)};border-radius:12px 0 0 12px"></div><div class="tlband" style="left:60%;right:0;background:${sh(2026)};border-radius:0 12px 12px 0"></div>
+ <span class="small" style="position:absolute;left:8px;top:36px;font-weight:800">2025</span><span class="small" style="position:absolute;right:8px;top:36px;font-weight:800">2026</span>
+ <div class="tlax"></div><div class="tlye"></div><span class="small" style="position:absolute;left:60%;top:0;transform:translateX(-50%);white-space:nowrap;font-weight:800">${t('tlYE')}</span>
+ ${c.pins.map(p=>`<span class="tlpin" style="left:${p[0]}%;background:${p[1]};box-shadow:0 0 0 2px ${p[1]}"></span>`).join('')}
+ <div class="tlmo">${L.map(m=>`<span>${m}</span>`).join('')}</div></div>
+ ${c.pins.map(p=>`<div class="tlkey"><i style="background:${p[1]}"></i><strong>${esc(tx(p[2]))}</strong> ${esc(t(p[3]))}</div>`).join('')}
+ <p style="margin:12px 0 6px;font-weight:700">${t('tlQ')}</p><div class="row">${[2025,2026].map(y=>`<button class="btn ${pk===y?(ok?'primary':''):''}" data-tly="${y}" aria-pressed="${pk===y}">${t('tlInc',y)}</button>`).join('')}</div>
+ ${pk!=null?`<div class="fb ${ok?'':'bad'}" style="margin-top:10px"><strong>${ok?t('tlOk'):t('tlNo')}</strong> ${dual(c.why)}</div>`:''}`}
+function tlHTML(){return`<section class="tl" data-tl="0"><h3 style="margin-top:0">${t('tlTitle')}</h3><div class="tlin">${tlInner(0,null)}</div></section>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tlk],[data-tly]');if(!a)return;const w=a.closest('.tl');let k=+w.dataset.tl,pk=null;if(a.dataset.tlk!=null){k=+a.dataset.tlk;w.dataset.tl=k}else pk=+a.dataset.tly;$('.tlin',w).innerHTML=tlInner(k,pk)});
 
 /* ================= BOOT ================= */
 window.AR={S:()=>S,Q,steps,LES,CARDS,checks,UI};
